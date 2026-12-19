@@ -1,0 +1,10 @@
+写下两句原话，逐句恢复被改动的否定词，补充细节，换图确认后封存，下载副本，再次解锁并确认试读，最后手动锁回。
+
+操作实录.mp4 为 56.60 秒、1280×720、15 fps、H.264 yuv420p 无声录屏。521 帧连续采集，已完整解码。仅用隔离库与非敏感自拟文字。写信免注册，封存口令区遮挡，刷新和重新输入口令期间暂停取帧，恢复时为同卡深色读信页。没有录到私密地址。未拍实体卡或真实手机。
+
+00–10 秒　app.js 的 chat、cue、pickTheme、picture 在浏览器追问并实时排版。未发送业务请求。
+10–23 秒　edit、compareLines、sentences 对照原句，恢复“不”后补写“春天”，选择月下的小舟。
+23–32 秒　preview 和 recovery.js 的 saveErrors 校验授权及口令，cryptKey 在本机处理，waitForSave 经 base.js 的 api 调用 POST /api，op=save。server.cjs 接收，business.cjs 的 validateSave 校验，storage.cjs 的 connect 首次打开 SQLite，事务写入 cards 和 read_receipts。saved 显示回执。
+32–40 秒　bindBackup、privateFile 下载自包含加密 HTML。刷新回到 lock，经 POST /api 的 read 取回密文，本机解锁后 openLetter 还原图文。
+40–54 秒　openLetter 内的 receipt 用 receipt 查询、ack 确认、再次查询。business.cjs 核对该信独立凭据后更新 read_receipts.checked。SQLite 只读核对 1 封信、1 个已确认状态，完整性检查通过。
+54 秒至结尾　lock、wipe 清空可见正文和输入，回到锁页。
